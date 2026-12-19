@@ -119,3 +119,18 @@ All rules for `IN-AP` are sourced from:
 - [National Voters' Service Portal](https://voters.eci.gov.in)
 
 Last updated: April 2026. Rule pack version: `1.0.0`.
+
+## Validate changes
+
+After installing dependencies, run these commands from the repository root:
+
+```bash
+npm --prefix server test
+npm run build:server
+npm run build:client
+npm --prefix client-app run lint
+```
+
+The server uses Vitest. `server/tests/api.test.ts` exercises request validation and API responses; `server/tests/ruleEngine.test.ts` exercises rule evaluation. The root package does not define an `npm test` command, so target the server package explicitly.
+
+The builds compile the server and client separately. A successful build does not establish that the server tests or client lint checks pass; run each command and review its result independently.
