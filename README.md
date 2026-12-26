@@ -28,15 +28,23 @@ Client (React) → API Gateway (Express) → Rule Engine → AI Interface (Claud
 npm run install:all
 ```
 
-### 2. Set environment variables
+### 2. Set the server port
 
-```bash
-# server/.env
-ANTHROPIC_API_KEY=your_key_here
-PORT=3001
+The server reads `PORT` from the launching process's environment. The checked-in development and start scripts do not automatically load `server/.env`. To choose a custom port, set it in the same terminal used to start the server.
+
+PowerShell:
+
+```powershell
+$env:PORT = "3001"
 ```
 
-> The app works without `ANTHROPIC_API_KEY` — AI features gracefully fall back to rule-only output.
+Bash:
+
+```bash
+export PORT=3001
+```
+
+The default is 3001 when `PORT` is unset. The rule-based endpoints can run without provider credentials. Provider integration is separate from port configuration; its proposed service corrections are tracked in [PR #1](https://github.com/Angel-ai1612/EPA/pull/1).
 
 ### 3. Start development servers
 
